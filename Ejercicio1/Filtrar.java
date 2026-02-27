@@ -1,13 +1,24 @@
 package Ejercicio1;
 
 import java.io.File;
-import java.io.FilenameFilter;
 
 public class Filtrar {
+
     public static void filtrar(String ruta, String extension) {
+
         File directorio = new File(ruta);
-        FilenameFilter filtro = new FiltrarNombre(extension);
-        String[] nombres = directorio.list(filtro);
-        for (String nombre : nombres) System.out.println(nombre);
+
+        if (!directorio.exists() || !directorio.isDirectory()) {
+            System.out.println("La ruta no es válida.");
+            return;
+        }
+
+        File[] archivos = directorio.listFiles();
+
+        for (File archivo : archivos) {
+            if (archivo.isFile() && archivo.getName().endsWith(extension)) {
+                System.out.println(archivo.getName());
+            }
+        }
     }
 }
