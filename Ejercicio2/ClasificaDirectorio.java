@@ -11,19 +11,22 @@ public class ClasificaDirectorio {
         for (File entry : fileList) {
 
             if (entry.isFile()) {
-                String ruta = entry.getAbsolutePath();
-                String extension = ruta;
-                extension.toUpperCase();
-                File rutaCarpetas = new File(ruta + "/" + extension);
+                String nombre = entry.getName();
 
-                if (rutaCarpetas.isDirectory()) {
+                int indicePunto = nombre.lastIndexOf(".");
+                String extension = nombre.substring(indicePunto + 1);
+                extension = extension.toUpperCase();
+
+                File rutaCarpetas = new File(dir, extension);
+
+                if (!rutaCarpetas.exists()) {
                     boolean dirCreated = rutaCarpetas.mkdir();
                     System.out.println(dirCreated);
                 } else {
-                    System.out.println("El directorio " + extension + " ya ha sido creada");
+                    System.out.println("El directorio " + extension + " ya ha sido creado");
                 }
 
-                boolean mover = entry.renameTo(rutaCarpetas);
+                boolean mover = entry.renameTo(new File(rutaCarpetas, nombre));
 
                 if (mover) {
                     System.out.println("El fichero se ha movido al nuevo directorio");
@@ -31,7 +34,6 @@ public class ClasificaDirectorio {
                     System.out.println("No se ha podido mover el fichero");
                 }
             }
-
         }
     }
 
